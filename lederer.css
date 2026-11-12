@@ -3366,3 +3366,55 @@ html:root body.in-login #formLogin .social-login-buttons-divider span { display:
 html:root body.in-zapomenute-heslo main .content-inner > p { margin: -12px 0 24px !important; padding: 0 !important; font-size: 15px !important; line-height: 24px !important; font-weight: 400 !important; text-align: left !important; color: var(--ll-ink-soft) !important; }
 html:root body.in-zapomenute-heslo #formForgottenPassword { width: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
 html:root body.in-zapomenute-heslo #formForgottenPassword fieldset { display: grid !important; gap: 20px; min-width: 0; width: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; }
+
+/* ===== Kampaň s kódem (DS v2, 12. 11. 2026): PromoBar ll-promo--campaign, BuyboxPrice ll-code-note,
+   Badge ll-badge--campaign, ProductCard ll-card__code. Lištu, akci v nákupním panelu a cenu s kódem ve výpisu
+   vkládá lederer.js podle kampaně (LedererCoupon.campaigns: příznak, procenta, kód, termín).
+   Black Friday 2026: příznak „BLACK FRIDAY“ (kód black10, třída flag-black10), 15.-30. 11., kód BLACKFRIDAY10. ===== */
+:root { --ll-campaign: #4f4a44; --ll-campaign-text: #f3dc9b; }
+html:root .ll-badge { display: inline-flex; align-items: center; gap: 5px; box-sizing: border-box; height: 22px; padding: 0 8px; font-family: Poppins, sans-serif; font-size: 10.5px; line-height: 1; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; color: var(--ll-ink); background: var(--ll-gold); border-radius: var(--ll-r-xs); }
+/* Kampaňový štítek: zlatý přechod jako v bannerech kampaně, inkoustový text (i kampaňový příznak Shoptetu) */
+html:root .ll-badge.ll-badge--campaign, html:root .flag.flag-black10 { color: var(--ll-ink) !important; background: linear-gradient(120deg, var(--ll-gold-hover) 0%, #e9c46a 45%, var(--ll-campaign-text) 60%, var(--ll-gold) 100%) !important; }
+
+/* Kampaňová lišta nad hlavičkou (vkládá ji lederer.js před #header) */
+html:root .ll-promo { position: relative; display: flex; align-items: center; justify-content: center; gap: 12px; box-sizing: border-box; min-height: 38px; padding: 8px 56px; font-family: Poppins, sans-serif; font-size: 13px; line-height: 20px; font-weight: 500; text-align: center; }
+html:root .ll-promo--campaign { color: #fff; background: var(--ll-campaign); }
+html:root .ll-promo--campaign .ll-badge { flex: none; height: 20px; font-size: 10px; }
+html:root body .ll-promo strong { font-weight: 600 !important; color: inherit; }
+html:root .ll-promo__code { display: inline-block; padding: 0 7px; font-weight: 600; letter-spacing: 0.06em; line-height: 18px; color: var(--ll-campaign-text); border: 1px dashed rgba(243, 220, 155, 0.55); border-radius: var(--ll-r-xs); white-space: nowrap; }
+html:root .ll-promo__short { display: none; }
+html:root .ll-promo .ll-promo__link { color: var(--ll-campaign-text); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+html:root .ll-promo .ll-promo__link:hover { color: #fff; }
+html:root .ll-promo__close { position: absolute; top: 50%; right: 12px; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; transform: translateY(-50%); color: rgba(255, 255, 255, 0.78); background: transparent; border: 0; border-radius: 999px; cursor: pointer; }
+html:root .ll-promo__close:hover { color: #fff; background: rgba(255, 255, 255, 0.12); }
+html:root .ll-promo__close svg { width: 16px; height: 16px; }
+@media (max-width: 767px) {
+  html:root .ll-promo { flex-wrap: wrap; justify-content: flex-start; row-gap: 4px; column-gap: 8px; padding: 8px 44px 8px 16px; text-align: left; cursor: pointer; }
+  html:root .ll-promo__long, html:root .ll-promo .ll-promo__link { display: none; }
+  html:root .ll-promo__short { display: inline; }
+}
+
+/* Akce s kódem v nákupním panelu: díl panelu mezi .p-info-grid a věrnostním boxem (boky jako věrnostní box) */
+html:root .ll-code-note-wrap { padding: 0 24px 16px; background: var(--ll-paper); border: 1px solid var(--ll-line); border-top: 0; border-bottom: 0; }
+html:root .ll-code-note { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; padding: 12px 14px; color: #fff; background: var(--ll-campaign); border-radius: var(--ll-r-sm); transition: box-shadow 0.15s ease; }
+html:root .ll-code-note.is-clickable { cursor: pointer; }
+html:root .ll-code-note.is-clickable:hover { box-shadow: inset 0 0 0 999px rgba(255, 255, 255, 0.05); }
+html:root .ll-code-note:focus-visible { outline: 2px solid var(--ll-gold-text); outline-offset: 2px; }
+html:root .ll-code-note__main { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; font-size: 14px; line-height: 20px; }
+html:root .ll-code-note__code { font-weight: 600; letter-spacing: 0.06em; color: var(--ll-campaign-text); white-space: nowrap; }
+html:root .ll-code-note__price { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+html:root .ll-code-note__label { font-size: 12px; line-height: 16px; color: rgba(255, 255, 255, 0.78); }
+html:root .ll-code-note__now { font-size: 20px; line-height: 26px; font-weight: 600; color: var(--ll-campaign-text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+html:root .ll-code-note__hint { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; margin-top: 6px; padding-top: 8px; font-size: 12px; line-height: 16px; color: rgba(255, 255, 255, 0.78); border-top: 1px solid rgba(255, 255, 255, 0.14); }
+html:root .ll-code-note__hint svg { width: 14px; height: 14px; flex: none; color: var(--ll-campaign-text); }
+html:root .ll-code-note.is-applied { cursor: default; }
+html:root .ll-code-note.is-applied:hover { box-shadow: none; }
+html:root .ll-code-note.is-applied .ll-code-note__hint { color: var(--ll-campaign-text); }
+@media (max-width: 767px) {
+  html:root .ll-code-note-wrap { padding: 0 16px 12px; }
+  html:root .ll-code-note { padding: 12px; }
+}
+
+/* Cena s kódem pod cenou na kartě (DS ProductCard ll-card__code; přebíjí starý .p-coupon-price nahoře) */
+html:root .p-coupon-price.ll-card__code { display: inline-flex; align-items: baseline; gap: 4px; width: fit-content; align-self: flex-start; margin-top: 4px; padding: 3px 8px; font-size: 12px; line-height: 18px; font-weight: 400; color: var(--ll-ink) !important; background: var(--ll-gold-soft) !important; border-radius: var(--ll-r-xs); }
+html:root body .p-coupon-price.ll-card__code strong { font-weight: 600 !important; font-variant-numeric: tabular-nums; color: var(--ll-ink); }
