@@ -3425,5 +3425,5 @@ html:root .ll-code-note.is-applied .ll-code-note__hint { color: var(--ll-campaig
 }
 
 /* Cena s kódem pod cenou na kartě (DS ProductCard ll-card__code; přebíjí starý .p-coupon-price nahoře) */
-html:root .p-coupon-price.ll-card__code { display: inline-flex; align-items: baseline; gap: 4px; width: fit-content; align-self: flex-start; margin-top: 4px; padding: 3px 8px; font-size: 12px; line-height: 18px; font-weight: 400; color: var(--ll-ink) !important; background: var(--ll-gold-soft) !important; border-radius: var(--ll-r-xs); }
+html:root .p-coupon-price.ll-card__code { display: inline-flex; align-items: baseline; gap: 4px; width: fit-content; align-self: center; margin: 0 !important; padding: 3px 8px; font-size: 12px; line-height: 18px; font-weight: 400; color: var(--ll-ink) !important; background: var(--ll-gold-soft) !important; border-radius: var(--ll-r-xs); }
 html:root body .p-coupon-price.ll-card__code strong { font-weight: 600 !important; font-variant-numeric: tabular-nums; color: var(--ll-ink); }
