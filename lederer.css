@@ -383,6 +383,14 @@ html:root .stars .star.star-on, html:root .stars .star.star-on::before, html:roo
 html:root .breadcrumbs, html:root .breadcrumbs a, html:root .breadcrumbs span { font-size: 13px; line-height: 20px; }
 html:root .category-title { margin: 0 0 12px; font-size: 40px; line-height: 1.12; font-weight: 500; letter-spacing: -0.02em; color: var(--ll-ink); }
 html:root .category-perex { max-width: 760px; }
+/* Záhlaví stránky akce (DS CampaignHead A, vykreslí lederer.js po dobu kampaně): věta a lístek s kódem pod titulkem */
+html:root .ll-cat-head__perex { max-width: 760px; margin: 0; font-size: 16px; line-height: 26px; color: var(--ll-ink-soft); }
+html:root .ll-cat-head__code { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 16px 0 28px; font-size: 13px; line-height: 20px; color: var(--ll-ink-muted); }
+html:root .ll-ticket { display: inline-flex; align-items: center; gap: 10px; box-sizing: border-box; height: 36px; margin: 0; padding: 0 14px; font-family: inherit; color: var(--ll-ink); background: linear-gradient(120deg, var(--ll-gold-deep) 0%, var(--ll-gold) 28%, var(--ll-campaign-text) 50%, var(--ll-gold) 72%, var(--ll-gold-deep) 100%); border: 0; border-radius: var(--ll-r-sm); box-shadow: none; cursor: pointer; -webkit-mask: radial-gradient(circle 7px at 0 50%, transparent 97%, #000 100%) left / 51% 100% no-repeat, radial-gradient(circle 7px at 100% 50%, transparent 97%, #000 100%) right / 51% 100% no-repeat; mask: radial-gradient(circle 7px at 0 50%, transparent 97%, #000 100%) left / 51% 100% no-repeat, radial-gradient(circle 7px at 100% 50%, transparent 97%, #000 100%) right / 51% 100% no-repeat; }
+html:root .ll-ticket:hover { filter: brightness(1.04); }
+html:root .ll-ticket__label { font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+html:root .ll-ticket__sep { width: 0; height: 18px; border-left: 2px dashed rgba(32, 31, 31, 0.35); }
+html:root .ll-ticket__code { font-size: 14px; line-height: 1; font-weight: 600; letter-spacing: 0.06em; }
 html:root .category-perex, html:root .category-perex p { color: var(--ll-ink-soft); }
 html:root .category-perex p { margin-bottom: 12px; }
 html:root .category-perex .fvstudio-showmore-wrapper { margin: 0 !important; padding-top: 0 !important; text-align: left !important; }
