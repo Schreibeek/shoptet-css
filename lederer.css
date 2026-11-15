@@ -1989,7 +1989,7 @@ html:root #cart-wrapper .cart-summary .discount-coupon .applied-coupon strong { 
 html:root #cart-wrapper .cart-summary .discount-coupon .applied-coupon form { display: inline-flex !important; width: auto !important; margin: 0 !important; }
 html:root #cart-wrapper .cart-summary .discount-coupon .applied-coupon form .btn { position: static !important; display: grid !important; place-items: center; flex: none; width: 32px !important; height: 32px !important; min-height: 0 !important; padding: 0 !important; color: var(--ll-ink-muted) !important; background: transparent !important; border: 1px solid var(--ll-line-control) !important; border-radius: var(--ll-r-sm) !important; font-size: 0 !important; }
 html:root #cart-wrapper .cart-summary .discount-coupon .applied-coupon form .btn:hover { color: var(--ll-sale) !important; border-color: var(--ll-sale) !important; }
-html:root #cart-wrapper .cart-summary .discount-coupon .applied-coupon form .btn::after { content: '' !important; position: static !important; display: block !important; width: 14px; height: 14px; background: currentColor; -webkit-mask: var(--ll-i-x) center / contain no-repeat; mask: var(--ll-i-x) center / contain no-repeat; font-size: 0 !important; transform: none !important; }
+html:root #cart-wrapper .cart-summary .discount-coupon .applied-coupon form .btn::after { content: '' !important; position: static !important; display: block !important; width: 14px; height: 14px; color: inherit !important; background: currentColor !important; -webkit-mask: var(--ll-i-x) center / contain no-repeat; mask: var(--ll-i-x) center / contain no-repeat; font-size: 0 !important; transform: none !important; }
 @media (min-width: 768px) {
   /* Na počítači 15 px, ať se vejde zástupný text „Zadejte kód kupónu“; na mobilu 16 px (menší písmo iOS při psaní přiblíží) */
   html:root #cart-wrapper .cart-summary .discount-coupon .form-control { font-size: 15px !important; }
@@ -3388,6 +3388,7 @@ html:root .ll-promo .ll-promo__link:hover { color: #fff; }
 html:root .ll-promo__close { position: absolute; top: 50%; right: 12px; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; transform: translateY(-50%); color: rgba(255, 255, 255, 0.78); background: transparent; border: 0; border-radius: 999px; cursor: pointer; }
 html:root .ll-promo__close:hover { color: #fff; background: rgba(255, 255, 255, 0.12); }
 html:root .ll-promo__close svg { width: 16px; height: 16px; }
+/* (Křížek u použitého kupónu v košíku: šablona dává ::after bílou barvu, proto color: inherit výš u .applied-coupon.) */
 /* Okna Přihlášení a košíku staví šablona pevně od vrchu stránky (top 150 px), s lištou je posunout o její výšku */
 @media (min-width: 768px) {
   html:root body.ll-has-promo #login.popup-widget, html:root body.ll-has-promo #cart-widget.popup-widget { margin-top: calc(8px + var(--ll-promo-h, 38px)) !important; }
