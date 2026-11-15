@@ -1884,6 +1884,10 @@ html:root #cart-wrapper .cart-table td.p-total > strong.price-final { grid-colum
 /* Položka ve slevě: cena za kus bez tečkovaného podtržení (o kolik je sleva, řekne bublina při najetí), cena celkem karmínová jako akční cena */
 html:root #cart-wrapper .cart-table .acronym { border: 0 !important; text-decoration: none !important; cursor: help; }
 html:root #cart-wrapper .cart-table tr.removeable:has(.acronym) td.p-total > strong.price-final { color: var(--ll-sale) !important; }
+/* Sleva z kupónu u položky (td.p-discount má obsah jen s použitým kupónem): „Sleva 10 %“ karmínově pod cenou celkem. Bez umístění padala doprostřed nad řádek. */
+html:root #cart-wrapper .cart-table tr.removeable > td.p-discount > .acronym { grid-column: 4; grid-row: 4; justify-self: end; margin: 2px 0 0 !important; padding: 0 !important; font-size: 12px !important; line-height: 16px !important; font-weight: 500 !important; color: var(--ll-sale) !important; white-space: nowrap; }
+html:root #cart-wrapper .cart-table tr.removeable > td.p-discount > .acronym::before { content: "Sleva "; }
+@media (max-width: 767px) { html:root #cart-wrapper .cart-table tr.removeable > td.p-discount > .acronym { grid-column: 3; grid-row: 6; } }
 html:root #cart-wrapper .cart-table td.p-total > form.inline { grid-column: 5; grid-row: 1 / -1; justify-self: end; margin: 0 !important; }
 html:root #cart-wrapper .cart-table .remove-item { position: static !important; display: grid !important; place-items: center; width: 40px !important; height: 40px !important; margin: 0 !important; padding: 0 !important; color: var(--ll-ink-muted) !important; background: transparent !important; border: 0 !important; border-radius: var(--ll-r-sm) !important; box-shadow: none !important; }
 html:root #cart-wrapper .cart-table .remove-item:hover { color: var(--ll-sale) !important; background: var(--ll-tile) !important; }
