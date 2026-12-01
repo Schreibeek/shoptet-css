@@ -1660,6 +1660,55 @@ html:root #description .basic-description table th { font-weight: 600 !important
 html:root #description .basic-description table tbody > tr:last-child > :is(th, td) { border-bottom: 0 !important; }
 /* Zvýraznění v textu popisu (DS ProductDetail): řez 500 v ink jako hodnoty v parametrech, ne 600 jako jinde na webu */
 html:root #description .basic-description :is(strong, b) { font-weight: 500; color: var(--ll-ink); }
+/* DescriptionBlocks: bohatší popis produktu (zatím GelaVis). Bez verzálek a prostrkání, popisky normálním písmem. */
+html:root #description .ll-desc-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin: 28px 0 8px !important; background: var(--ll-line); border: 1px solid var(--ll-line); border-radius: var(--ll-r-md); overflow: hidden; }
+html:root #description .ll-desc-stats__item { padding: 20px 18px; background: var(--ll-paper); }
+html:root #description .ll-desc-stats__value { display: block; font-size: 24px !important; line-height: 30px !important; font-weight: 500; color: var(--ll-ink) !important; }
+html:root #description .ll-desc-stats__label { display: block; margin-top: 6px; font-size: 13px !important; line-height: 19px !important; color: var(--ll-ink-soft) !important; }
+html:root #description .ll-desc-split { --ll-desc-split: 70%; position: relative; margin: 20px 0 8px !important; padding: 64px 28px 28px; background: var(--ll-champagne); border-radius: var(--ll-r-md); }
+html:root #description .ll-desc-split::before { content: ''; position: absolute; left: 28px; right: 28px; top: 28px; height: 14px; border-radius: 7px; background: linear-gradient(90deg, var(--ll-gold-deep) var(--ll-desc-split), var(--ll-gold-line) var(--ll-desc-split)); }
+html:root #description .ll-desc-split__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+html:root #description .ll-desc-split__name { display: flex; align-items: center; gap: 8px; margin: 0 !important; font-size: 14px !important; line-height: 20px !important; font-weight: 500; color: var(--ll-gold-text) !important; }
+html:root #description .ll-desc-split__name::before { content: ''; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--ll-gold-deep); }
+html:root #description .ll-desc-split__item + .ll-desc-split__item .ll-desc-split__name::before { background: var(--ll-gold-line); }
+html:root #description .ll-desc-split__value { display: block; margin: 8px 0 6px; font-size: 26px !important; line-height: 32px !important; font-weight: 500; color: var(--ll-ink) !important; }
+html:root #description .ll-desc-split p { margin: 0 !important; }
+html:root #description .ll-desc-split__extra { display: flex; gap: 14px; align-items: baseline; margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--ll-gold-line); }
+html:root #description .ll-desc-split__extra .ll-desc-split__value { margin: 0; font-size: 20px !important; line-height: 28px !important; white-space: nowrap; }
+html:root #description .ll-desc-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 20px 0 8px !important; }
+html:root #description .ll-desc-card { position: relative; min-height: 88px; padding: 22px 22px 22px 82px; background: var(--ll-tile); border-radius: var(--ll-r-md); }
+html:root #description .ll-desc-card::before { content: ''; position: absolute; left: 22px; top: 22px; width: 44px; height: 44px; box-sizing: border-box; border: 1px solid var(--ll-gold-line); border-radius: 50%; }
+html:root #description .ll-desc-card::after { content: ''; position: absolute; left: 33px; top: 33px; width: 22px; height: 22px; background: var(--ll-gold-deep); -webkit-mask: var(--ll-desc-icon) center / contain no-repeat; mask: var(--ll-desc-icon) center / contain no-repeat; }
+html:root #description .ll-desc-card--skin { --ll-desc-icon: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.6'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M12%203l1.9%205.1L19%2010l-5.1%201.9L12%2017l-1.9-5.1L5%2010l5.1-1.9z'/%3E%3Cpath%20d='M19%2017l.8%202.2L22%2020l-2.2.8L19%2023l-.8-2.2L16%2020l2.2-.8z'/%3E%3C/svg%3E"); }
+html:root #description .ll-desc-card--move { --ll-desc-icon: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.6'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Ccircle%20cx='13'%20cy='4'%20r='2'/%3E%3Cpath%20d='M4%2022l4-7%203%202%202-5%204%203%203-1'/%3E%3Cpath%20d='M8%2015l2-5%204%201'/%3E%3C/svg%3E"); }
+html:root #description .ll-desc-card--shield { --ll-desc-icon: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.6'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M20%2013c0%205-3.5%207.5-7.7%209a1%201%200%200%201-.6%200C7.5%2020.5%204%2018%204%2013V6a1%201%200%200%201%201-1c2%200%204.5-1.2%206.2-2.7a1.2%201.2%200%200%201%201.6%200C14.5%203.8%2017%205%2019%205a1%201%200%200%201%201%201z'/%3E%3C/svg%3E"); }
+html:root #description .ll-desc-card--hourglass { --ll-desc-icon: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.6'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M5%2022h14'/%3E%3Cpath%20d='M5%202h14'/%3E%3Cpath%20d='M17%2022v-4.2a2%202%200%200%200-.6-1.4L12%2012l-4.4%204.4a2%202%200%200%200-.6%201.4V22'/%3E%3Cpath%20d='M7%202v4.2a2%202%200%200%200%20.6%201.4L12%2012l4.4-4.4a2%202%200%200%200%20.6-1.4V2'/%3E%3C/svg%3E"); }
+html:root #description .ll-desc-card__title { display: block; margin: 0 0 4px; font-size: 16px !important; line-height: 24px !important; font-weight: 500; color: var(--ll-ink) !important; }
+html:root #description .ll-desc-card p, html:root #description .ll-desc-step p { margin: 0 !important; font-size: 14px !important; line-height: 22px !important; }
+html:root #description .ll-desc-steps { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 24px 0 8px !important; }
+html:root #description .ll-desc-steps::before { content: ''; position: absolute; left: 8px; right: 8px; top: 7px; height: 1px; background: var(--ll-gold-line); }
+html:root #description .ll-desc-step { position: relative; padding: 31px 24px 0 0; }
+html:root #description .ll-desc-step::before { content: ''; position: absolute; left: 0; top: 0; width: 15px; height: 15px; box-sizing: border-box; border: 3px solid var(--ll-paper); border-radius: 50%; background: var(--ll-gold); }
+html:root #description .ll-desc-step:last-child::before { background: var(--ll-ink); }
+html:root #description .ll-desc-step__when { display: block; font-size: 14px !important; line-height: 20px !important; font-weight: 500; color: var(--ll-gold-text) !important; }
+html:root #description .ll-desc-step__title { display: block; margin: 6px 0 8px; font-size: 16px !important; line-height: 24px !important; font-weight: 500; color: var(--ll-ink) !important; }
+html:root #description .ll-desc-tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 8px !important; }
+html:root #description .ll-desc-tags > span { padding: 7px 14px; font-size: 13px !important; line-height: 19px !important; color: var(--ll-ink) !important; background: var(--ll-tile); border-radius: var(--ll-r-sm); }
+@media (max-width: 767px) {
+  html:root #description .ll-desc-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html:root #description .ll-desc-stats__value { font-size: 20px !important; line-height: 28px !important; }
+  html:root #description .ll-desc-split { padding: 54px 20px 20px; }
+  html:root #description .ll-desc-split::before { left: 20px; right: 20px; top: 20px; }
+  html:root #description .ll-desc-split__grid, html:root #description .ll-desc-cards { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  html:root #description .ll-desc-split__grid { gap: 22px; }
+  html:root #description .ll-desc-card { padding: 18px 18px 18px 76px; }
+  html:root #description .ll-desc-card::before { left: 18px; top: 18px; }
+  html:root #description .ll-desc-card::after { left: 29px; top: 29px; }
+  html:root #description .ll-desc-steps { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-left: 30px; }
+  html:root #description .ll-desc-steps::before { left: 7px; right: auto; top: 8px; bottom: 8px; width: 1px; height: auto; }
+  html:root #description .ll-desc-step { padding: 0; }
+  html:root #description .ll-desc-step::before { left: -30px; top: 2px; }
+}
 
 /* ---------- Homepage na mobilu podle DS (MobileHome) ----------
    Velké fotky a bloky (úvodní karusel, bannery Pro ni / Pro něj, Lerdee, newsletter) mají na mobilu zaoblení 6 px jako dlaždice produktů a panely
