@@ -1660,6 +1660,9 @@ html:root #description .basic-description table th { font-weight: 600 !important
 html:root #description .basic-description table tbody > tr:last-child > :is(th, td) { border-bottom: 0 !important; }
 /* Zvýraznění v textu popisu (DS ProductDetail): řez 500 v ink jako hodnoty v parametrech, ne 600 jako jinde na webu */
 html:root #description .basic-description :is(strong, b) { font-weight: 500; color: var(--ll-ink); }
+/* DescriptionBlocks: rytmus sekcí. Šablona dává h3 jen 22 px nahoře i dole, nadpis se pak lepí na dlaždici nad ním; podle DS 48 px nad (mobil 40 px) a 14 px pod. Jen v popisech s bloky ll-desc. */
+html:root #description .basic-description:has(> [class^="ll-desc-"]) > h3 { margin: 48px 0 14px !important; }
+@media (max-width: 767px) { html:root #description .basic-description:has(> [class^="ll-desc-"]) > h3 { margin-top: 40px !important; } }
 /* DescriptionBlocks: bohatší popis produktu (zatím GelaVis). Bez verzálek a prostrkání, popisky normálním písmem. */
 html:root #description .ll-desc-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin: 28px 0 8px !important; background: var(--ll-line); border: 1px solid var(--ll-line); border-radius: var(--ll-r-md); overflow: hidden; }
 html:root #description .ll-desc-stats__item { padding: 20px 18px; background: var(--ll-paper); }
