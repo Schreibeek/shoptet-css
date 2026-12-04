@@ -2867,6 +2867,24 @@ html:root .ll-xmas__short { display: none; }
   html:root .ll-xmas__short { display: inline; }
 }
 @media (max-width: 369px) { html:root .ll-xmas__icon { display: none; } }
+/* Vánoční lišta nad hlavičkou (DS PromoBar ll-promo--xmas, 4. 12. 2026): vkládá ji lederer.js (xmasTopBar) do 21. 12.,
+   základ .ll-promo je u kampaňové lišty níž. Zlaté větvičky z obou stran textu, na mobilu kratší text a jedna vpravo. */
+html:root .ll-promo.ll-promo--xmas { gap: 10px; overflow: hidden; isolation: isolate; font-weight: 400; color: rgba(255, 255, 255, 0.88); background: linear-gradient(90deg, #1f3a2b 0%, #2c5440 50%, #1f3a2b 100%); }
+html:root body .ll-promo.ll-promo--xmas strong { font-weight: 600 !important; color: var(--ll-campaign-text) !important; }
+html:root .ll-promo__inner { position: relative; display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+html:root .ll-promo__icon { display: grid; place-items: center; flex: none; color: var(--ll-campaign-text); }
+html:root .ll-promo__icon svg { display: block; width: 16px; height: 16px; }
+html:root .ll-promo__date { font-weight: 600; white-space: nowrap; }
+html:root .ll-promo--xmas .ll-promo__inner::before, html:root .ll-promo--xmas .ll-promo__inner::after, html:root .ll-promo.ll-promo--xmas::after { content: ""; position: absolute; top: -8px; bottom: -8px; width: 70px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='44' viewBox='0 0 80 44' fill='none' stroke='%23d9ad4c' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform='translate(80 0) scale(-1 1)'%3E%3Cpath d='M80 3 C 64 8%2C 46 20%2C 30 42'/%3E%3Cpath d='M74 6 l-5 -6'/%3E%3Cpath d='M74 6 l1.5 7'/%3E%3Cpath d='M66 9 l-5 -6'/%3E%3Cpath d='M66 9 l1.5 7'/%3E%3Cpath d='M58 13 l-5 -6'/%3E%3Cpath d='M58 13 l1.5 7'/%3E%3Cpath d='M50 18 l-5 -6'/%3E%3Cpath d='M50 18 l1.5 7'/%3E%3Cpath d='M43 24 l-5 -6'/%3E%3Cpath d='M43 24 l1.5 7'/%3E%3Cpath d='M37 31 l-5 -6'/%3E%3Cpath d='M37 31 l1.5 7'/%3E%3Ccircle cx='56' cy='33' r='3.2' fill='%23d9ad4c' stroke='none'/%3E%3Ccircle cx='68' cy='27' r='2.3' fill='%23f3dc9b' stroke='none'/%3E%3C/g%3E%3C/svg%3E") left center / auto 100% no-repeat; }
+html:root .ll-promo--xmas .ll-promo__inner::before { right: 100%; margin-right: 18px; }
+html:root .ll-promo--xmas .ll-promo__inner::after { left: 100%; margin-left: 18px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='44' viewBox='0 0 80 44' fill='none' stroke='%23d9ad4c' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M80 3 C 64 8%2C 46 20%2C 30 42'/%3E%3Cpath d='M74 6 l-5 -6'/%3E%3Cpath d='M74 6 l1.5 7'/%3E%3Cpath d='M66 9 l-5 -6'/%3E%3Cpath d='M66 9 l1.5 7'/%3E%3Cpath d='M58 13 l-5 -6'/%3E%3Cpath d='M58 13 l1.5 7'/%3E%3Cpath d='M50 18 l-5 -6'/%3E%3Cpath d='M50 18 l1.5 7'/%3E%3Cpath d='M43 24 l-5 -6'/%3E%3Cpath d='M43 24 l1.5 7'/%3E%3Cpath d='M37 31 l-5 -6'/%3E%3Cpath d='M37 31 l1.5 7'/%3E%3Ccircle cx='56' cy='33' r='3.2' fill='%23d9ad4c' stroke='none'/%3E%3Ccircle cx='68' cy='27' r='2.3' fill='%23f3dc9b' stroke='none'/%3E%3C/svg%3E"); background-position: right center; }
+html:root .ll-promo.ll-promo--xmas::after { display: none; top: 0; bottom: 0; right: 40px; z-index: -1; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='44' viewBox='0 0 80 44' fill='none' stroke='%23d9ad4c' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M80 3 C 64 8%2C 46 20%2C 30 42'/%3E%3Cpath d='M74 6 l-5 -6'/%3E%3Cpath d='M74 6 l1.5 7'/%3E%3Cpath d='M66 9 l-5 -6'/%3E%3Cpath d='M66 9 l1.5 7'/%3E%3Cpath d='M58 13 l-5 -6'/%3E%3Cpath d='M58 13 l1.5 7'/%3E%3Cpath d='M50 18 l-5 -6'/%3E%3Cpath d='M50 18 l1.5 7'/%3E%3Cpath d='M43 24 l-5 -6'/%3E%3Cpath d='M43 24 l1.5 7'/%3E%3Cpath d='M37 31 l-5 -6'/%3E%3Cpath d='M37 31 l1.5 7'/%3E%3Ccircle cx='56' cy='33' r='3.2' fill='%23d9ad4c' stroke='none'/%3E%3Ccircle cx='68' cy='27' r='2.3' fill='%23f3dc9b' stroke='none'/%3E%3C/svg%3E"); background-position: right center; background-size: auto 72%; }
+@media (max-width: 767px) {
+  html:root .ll-promo.ll-promo--xmas { flex-wrap: nowrap; }
+  html:root .ll-promo--xmas .ll-promo__inner::before, html:root .ll-promo--xmas .ll-promo__inner::after { display: none; }
+  html:root .ll-promo.ll-promo--xmas::after { display: block; }
+}
+@media (max-width: 339px) { html:root .ll-promo.ll-promo--xmas::after { display: none; } }
 
 /* ---------- Cookies lišta a okno Nastavení cookies (DS CookieConsent) ----------
    Jen vzhled lišty a okna od Shoptetu: obsah, texty, tlačítka, poloha (Střed obrazovky, nastavení v administraci) i chování
