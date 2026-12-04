@@ -2866,7 +2866,7 @@ html:root .ll-xmas__short { display: none; }
   html:root .ll-xmas__long { display: none; }
   html:root .ll-xmas__short { display: inline; }
 }
-@media (max-width: 380px) { html:root .ll-xmas__icon { display: none; } }
+@media (max-width: 369px) { html:root .ll-xmas__icon { display: none; } }
 
 /* ---------- Cookies lišta a okno Nastavení cookies (DS CookieConsent) ----------
    Jen vzhled lišty a okna od Shoptetu: obsah, texty, tlačítka, poloha (Střed obrazovky, nastavení v administraci) i chování
