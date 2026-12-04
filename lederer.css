@@ -2861,10 +2861,12 @@ html:root .ll-xmas strong { font-weight: 600; color: var(--ll-campaign-text) !im
 html:root .ll-xmas__date { font-weight: 600; white-space: nowrap; }
 html:root .ll-xmas__short { display: none; }
 @media (max-width: 767px) {
-  html:root .ll-xmas { padding: 10px 64px 10px 12px; font-size: 13px; }
+  html:root .ll-xmas { padding: 10px 40px 10px 12px; font-size: 13px; }
+  html:root .ll-xmas::before { background-position: right 0 center; background-size: auto 72%; }
   html:root .ll-xmas__long { display: none; }
   html:root .ll-xmas__short { display: inline; }
 }
+@media (max-width: 380px) { html:root .ll-xmas__icon { display: none; } }
 
 /* ---------- Cookies lišta a okno Nastavení cookies (DS CookieConsent) ----------
    Jen vzhled lišty a okna od Shoptetu: obsah, texty, tlačítka, poloha (Střed obrazovky, nastavení v administraci) i chování
