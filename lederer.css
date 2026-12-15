@@ -3665,3 +3665,23 @@ html:root .ll-lh--done > div:nth-of-type(1) { padding-right: 32px; }
 }
 /* Patička: newsletter se slevou pro stejné návštěvníky jako bublina (lederer.js, welcomeFooter) */
 html:root #footer .ll-lh-footer__done { margin: 0; padding: 12px 14px; color: var(--ll-success); background: #e4f3ea; border-radius: var(--ll-r-sm); font-size: 14px; line-height: 22px; }
+
+/* Dostupnost bez tečky (David 15. 12. 2026, plátno „Skladem“, varianta H): u Skladem zelená fajfka, u ostatních stavů nic.
+   Skladem se pozná podle barvy, kterou Shoptet dává inline (#009901). Platí pro detail, karty, košík, související v košíku a našeptávač. */
+html:root .detail-availability-block .availability-label::before,
+html:root .products:not(#productsTop) .product .availability span::before,
+html:root #cart-wrapper .cart-table .p-availability .availability-label::before,
+html:root #cart-wrapper .cart-related-availability > span::before,
+html:root #header .search-whisperer .search-whisperer-products .availability-label::before { content: none; }
+html:root .detail-availability-block .availability-label[style*="009901"]::before,
+html:root .products:not(#productsTop) .product .availability span[style*="009901"]::before,
+html:root #cart-wrapper .cart-table .p-availability .availability-label[style*="009901"]::before,
+html:root #cart-wrapper .cart-related-availability > span[style*="009901"]::before,
+html:root #header .search-whisperer .search-whisperer-products .availability-label[style*="009901"]::before {
+  content: ''; flex: none; width: 1em; height: 1em; border-radius: 0; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+html:root .detail-availability-block .availability-label[style*="009901"],
+html:root .products:not(#productsTop) .product .availability span[style*="009901"],
+html:root #cart-wrapper .cart-table .p-availability .availability-label[style*="009901"] { gap: 6px; }
