@@ -3564,7 +3564,7 @@ html:root .p-info-grid > .ll-code-note-wrap--grid { flex: 1 0 100% !important; o
    „AKCE10 bleskovka: vizuál na web“). Dělený štítek BLESKOVÁ AKCE | -10 % na fotce, v kartě i v liště, světlá
    lišta, lístek se zlatým útržkem v nákupním panelu. Třídy: ll-flag-split, ll-promo--flash, ll-code-note--flash. ===== */
 :root { --ll-flash-gold: linear-gradient(120deg, #c8942d 0%, #e9c46a 45%, #f3dc9b 60%, #d9ad4c 100%); }
-html:root .flag.ll-flag-split { gap: 0; padding: 0 !important; overflow: hidden; white-space: nowrap; color: var(--ll-ink) !important; background: transparent !important; }
+html:root .flag.ll-flag-split { order: -1; gap: 0; padding: 0 !important; overflow: hidden; white-space: nowrap; color: var(--ll-ink) !important; background: transparent !important; }
 html:root .ll-flag-split__label, html:root .ll-flag-split__pct { display: inline-flex; align-items: center; align-self: stretch; padding: 0 7px; }
 html:root .ll-flag-split__label { color: var(--ll-campaign-text); background: var(--ll-ink); }
 html:root .ll-flag-split__pct { font-size: 1.1em; letter-spacing: 0.02em; color: var(--ll-ink); background: var(--ll-flash-gold); }
@@ -3586,7 +3586,7 @@ html:root .ll-promo--flash .ll-promo__link { color: var(--ll-ink); }
 html:root .ll-promo--flash .ll-promo__link:hover { color: var(--ll-gold-text); }
 html:root .ll-promo--flash .ll-promo__close { color: var(--ll-ink-soft); }
 html:root .ll-promo--flash .ll-promo__close:hover { color: var(--ll-ink); background: rgba(32, 31, 31, 0.06); }
-html:root .ll-promo--flash .flag.ll-promo__badge { order: 0; flex: none; height: 20px !important; font-size: 10px !important; line-height: 20px !important; }
+html:root .ll-promo--flash .flag.ll-promo__badge { order: -1; flex: none; height: 20px !important; font-size: 10px !important; line-height: 20px !important; }
 html:root .ll-promo--flash .ll-promo__short { white-space: nowrap; }
 
 /* Lístek v nákupním panelu: zlatý útržek -10 %, tečkovaná perforace s výřezy, champagne tělo */
