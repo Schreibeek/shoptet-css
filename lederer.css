@@ -3606,10 +3606,15 @@ html:root .ll-code-note--flash .ll-code-note__now { color: var(--ll-ink); }
 html:root .ll-code-note--flash .ll-code-note__hint { display: none !important; }
 html:root .ll-code-note--flash.is-applied .ll-code-note__line::after { content: " · v košíku"; color: var(--ll-ink-soft); }
 @media (max-width: 767px) {
-  html:root .ll-code-note.ll-code-note--flash { --ll-stub: 68px; padding: 0; }
-  html:root .ll-code-note__stub { font-size: 20px; }
-  html:root .ll-code-note--flash .ll-code-note__main { padding: 10px 10px 10px 14px; }
+  /* V panelu na mobilu je na lístek ~300 px: užší útržek a menší písmo, titulek i kód na jeden řádek */
+  html:root .ll-code-note.ll-code-note--flash { --ll-stub: 58px; padding: 0; }
+  html:root .ll-code-note__stub { font-size: 18px; }
+  html:root .ll-code-note--flash .ll-code-note__main { padding: 10px 8px 10px 12px; }
+  html:root .ll-code-note__eyebrow { font-size: 12px; letter-spacing: 0.08em; white-space: nowrap; }
+  html:root .ll-code-note--flash .ll-code-note__line { font-size: 13px; white-space: nowrap; }
   html:root .ll-code-note--flash .ll-code-note__price { padding-right: 12px; }
+  html:root .ll-code-note--flash .ll-code-note__label { font-size: 11px; }
+  html:root .ll-code-note--flash .ll-code-note__now { font-size: 18px; line-height: 24px; }
 }
 
 /* Uvítací sleva 10 % (4. 12. 2026): LeadHub pop-up „Bublina: sleva 10 % na první nákup“ podle návrhu (Claude Design
