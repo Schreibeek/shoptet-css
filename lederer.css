@@ -3567,16 +3567,9 @@ html:root .p-info-grid > .ll-code-note-wrap--grid { flex: 1 0 100% !important; o
 html:root .flag.ll-flag-split { order: -1; gap: 0; padding: 0 !important; overflow: hidden; white-space: nowrap; color: var(--ll-ink) !important; background: transparent !important; }
 html:root .ll-flag-split__label, html:root .ll-flag-split__pct { display: inline-flex; align-items: center; align-self: stretch; padding: 0 7px; }
 html:root .ll-flag-split__label { color: var(--ll-campaign-text); background: var(--ll-ink); }
-html:root .ll-flag-split__pct { font-size: 1.1em; letter-spacing: 0.02em; color: var(--ll-ink); background: var(--ll-flash-gold); }
-/* Na fotce detailu větší (30 px, na mobilu 26 px) */
-html:root .p-image-wrapper .flags .flag.ll-flag-split, html:root .p-image .flags .flag.ll-flag-split { height: 30px !important; font-size: 12px !important; line-height: 30px !important; }
-html:root .p-image-wrapper .flags .flag.ll-flag-split > span, html:root .p-image .flags .flag.ll-flag-split > span { padding: 0 11px; }
-html:root .p-image-wrapper .flags .ll-flag-split__pct, html:root .p-image .flags .ll-flag-split__pct { font-size: 14px; }
-@media (max-width: 767px) {
-  html:root .p-image-wrapper .flags .flag.ll-flag-split, html:root .p-image .flags .flag.ll-flag-split { height: 26px !important; font-size: 11px !important; line-height: 26px !important; }
-  html:root .p-image-wrapper .flags .flag.ll-flag-split > span, html:root .p-image .flags .flag.ll-flag-split > span { padding: 0 9px; }
-  html:root .p-image-wrapper .flags .ll-flag-split__pct, html:root .p-image .flags .ll-flag-split__pct { font-size: 13px; }
-}
+html:root .ll-flag-split__pct { letter-spacing: 0.02em; color: var(--ll-ink); background: var(--ll-flash-gold); }
+/* Stejná velikost jako ostatní štítky (22 px) a vlastní řádek: příznaky s ním jdou pod sebe, ne vedle (David 15. 12. 2026) */
+html:root .flags:has(> .ll-flag-split) { flex-direction: column !important; flex-wrap: nowrap !important; align-items: flex-start !important; gap: 4px !important; }
 
 /* Světlá lišta: champagne, zlatá linka dole, kód s tečkovaným rámečkem */
 html:root .ll-promo.ll-promo--flash { color: var(--ll-ink-soft); background: var(--ll-champagne); box-shadow: inset 0 -1px 0 var(--ll-gold-line); }
