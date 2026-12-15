@@ -3564,8 +3564,9 @@ html:root .p-info-grid > .ll-code-note-wrap--grid { flex: 1 0 100% !important; o
    „AKCE10 bleskovka: vizuál na web“). Dělený štítek BLESKOVÁ AKCE | -10 % na fotce, v kartě i v liště, světlá
    lišta, lístek se zlatým útržkem v nákupním panelu. Třídy: ll-flag-split, ll-promo--flash, ll-code-note--flash. ===== */
 :root { --ll-flash-gold: linear-gradient(120deg, #c8942d 0%, #e9c46a 45%, #f3dc9b 60%, #d9ad4c 100%); }
-html:root .flag.ll-flag-split { order: -1; gap: 0; padding: 0 !important; overflow: hidden; white-space: nowrap; color: var(--ll-ink) !important; background: transparent !important; }
+html:root .flag.ll-flag-split { order: -999 !important; gap: 0; padding: 0 !important; overflow: hidden; white-space: nowrap; color: var(--ll-ink) !important; background: transparent !important; }
 html:root .ll-flag-split__label, html:root .ll-flag-split__pct { display: inline-flex; align-items: center; align-self: stretch; padding: 0 7px; }
+/* order !important: doplněk flag_sort (dominikmartini) řadí štítky inline stylem order = −šířka až po změření; bez !important štítek akce nejdřív stál za Bestsellerem a po vteřině přeskočil dopředu. */
 html:root .ll-flag-split__label { color: #fff; background: var(--ll-sale); } /* červená jako štítek v kupónu (David 15. 12. 2026) */
 html:root .ll-flag-split__pct { letter-spacing: 0.02em; color: var(--ll-ink); background: var(--ll-flash-gold); }
 /* Stejná velikost jako ostatní štítky (22 px) a vlastní řádek: příznaky s ním jdou pod sebe, ne vedle (David 15. 12. 2026) */
